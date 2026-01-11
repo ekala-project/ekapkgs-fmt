@@ -97,8 +97,8 @@ rec
     b = 1;
     c = 2;
   };
-  n = pkgs: {};
-  o = {pkgs, ...}: {};
+  n = pkgs: { };
+  o = {pkgs, ...}: { };
 
   a
   /*
@@ -115,6 +115,6 @@ rec
     ;
 
   p =
-    aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa {}
+    aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa { }
     a;
 }

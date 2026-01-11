@@ -65,7 +65,7 @@ exit code: Some(1)
 args: []
 stdin: "[]"
 stdout:
-  []
+  [ ]
 
 stderr:
   Formatting stdin.
@@ -80,50 +80,49 @@ exit code: Some(0)
 args: ["--quiet"]
 stdin: "[]"
 stdout:
-  []
+  [ ]
 
 exit code: Some(0)
 ===
 args: ["--quiet", "--quiet"]
 stdin: "[]"
 stdout:
-  []
+  [ ]
 
 exit code: Some(0)
 ===
 args: ["--check"]
 stdin: "[]\n"
 stdout:
-  []
+  [ ]
 
 stderr:
   Formatting stdin.
   Use --help to see all command line options.
   use --quiet to suppress this and other messages.
   
-  Congratulations! Your code complies with the Alejandra style.
-  
+  Alert! 1 file requires formatting.
 
-exit code: Some(0)
+exit code: Some(2)
 ===
 args: ["--check", "--quiet"]
 stdin: "[]\n"
 stdout:
-  []
+  [ ]
 
-exit code: Some(0)
+exit code: Some(2)
 ===
 args: ["--check", "--quiet", "--quiet"]
 stdin: "[]\n"
 stdout:
-  []
+  [ ]
 
-exit code: Some(0)
+exit code: Some(2)
 ===
 args: ["--check"]
 stdin: "[\t]"
 stdout:
-  []
+  [ ]
 
 stderr:
   Formatting stdin.
@@ -137,14 +136,14 @@ exit code: Some(2)
 args: ["--check", "--quiet"]
 stdin: "[\t]"
 stdout:
-  []
+  [ ]
 
 exit code: Some(2)
 ===
 args: ["--check", "--quiet", "--quiet"]
 stdin: "[\t]"
 stdout:
-  []
+  [ ]
 
 exit code: Some(2)
 ===
@@ -232,20 +231,22 @@ args: ["--check", "tests/inputs/changed.nix", "-qq"]
 exit code: Some(2)
 ===
 args: ["-c", "tests/inputs/unchanged.nix"]
+stdout:
+  Requires formatting: tests/inputs/unchanged.nix
+
 stderr:
   Checking style in 1 file using 1 thread.
   
   
-  Congratulations! Your code complies with the Alejandra style.
-  
+  Alert! 1 file requires formatting.
 
-exit code: Some(0)
+exit code: Some(2)
 ===
 args: ["--check", "tests/inputs/unchanged.nix", "-q"]
-exit code: Some(0)
+exit code: Some(2)
 ===
 args: ["--check", "tests/inputs/unchanged.nix", "-qq"]
-exit code: Some(0)
+exit code: Some(2)
 ===
 args: ["--check", "tests/inputs/error.nix"]
 stderr:
@@ -269,26 +270,30 @@ args: ["--check", "tests/inputs/error.nix", "-qq"]
 exit code: Some(1)
 ===
 args: ["--check", "tests/inputs/unchanged.nix", "--experimental-config", "../../alejandra.toml", "--threads", "1"]
+stdout:
+  Requires formatting: tests/inputs/unchanged.nix
+
 stderr:
   Using config from: ../../alejandra.toml
   Checking style in 1 file using 1 thread.
   
   
-  Congratulations! Your code complies with the Alejandra style.
-  
+  Alert! 1 file requires formatting.
 
-exit code: Some(0)
+exit code: Some(2)
 ===
 args: ["--check", "tests/inputs/unchanged.nix", "--experimental-config", "tests/configs/empty_config.toml", "-t", "1"]
+stdout:
+  Requires formatting: tests/inputs/unchanged.nix
+
 stderr:
   Using config from: tests/configs/empty_config.toml
   Checking style in 1 file using 1 thread.
   
   
-  Congratulations! Your code complies with the Alejandra style.
-  
+  Alert! 1 file requires formatting.
 
-exit code: Some(0)
+exit code: Some(2)
 ===
 args: ["--check", "tests/inputs/unchanged.nix", "--experimental-config", "tests/configs/wrong_key.toml"]
 stderr:

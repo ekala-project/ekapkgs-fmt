@@ -42,7 +42,7 @@
     aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
   )
   ({
-    pkgs ? import ./.. {},
+    pkgs ? import ./.. { },
     locationsXml,
   }:
     null)

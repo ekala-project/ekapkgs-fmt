@@ -23,6 +23,9 @@ pub(crate) fn rule(
     steps.push_back(crate::builder::Step::Format(child));
     if vertical {
         steps.push_back(crate::builder::Step::Indent);
+    } else if items_count == 0 {
+        // Add space for empty lists: [] -> [ ]
+        steps.push_back(crate::builder::Step::Whitespace);
     }
 
     let mut item_index: usize = 0;
