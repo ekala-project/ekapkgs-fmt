@@ -4,12 +4,12 @@
     c
     */
       d)
-  ({}: b:
+  ({ }: b:
     /*
     c
     */
       d)
-  (a: {}:
+  (a: { }:
     /*
     c
     */
@@ -46,18 +46,18 @@
     locationsXml,
   }:
     null)
-  (a: b: c: {}: a: b: c:
+  (a: b: c: { }: a: b: c:
     a)
 
-  ({pkgs, ...}: {
+  ({ pkgs, ... }: {
     # Stuff
   })
 
-  ({pkgs, ...}: let
+  ({ pkgs, ... }: let
   in
     pkgs)
 
-  (a: {b, ...}: c: {
+  (a: { b, ... }: c: {
     # Stuff
   })
 

@@ -23,8 +23,8 @@ pub(crate) fn rule(
     steps.push_back(crate::builder::Step::Format(child));
     if vertical {
         steps.push_back(crate::builder::Step::Indent);
-    } else if items_count == 0 {
-        // Add space for empty lists: [] -> [ ]
+    } else {
+        // Add space after opening bracket in horizontal mode
         steps.push_back(crate::builder::Step::Whitespace);
     }
 
@@ -93,6 +93,9 @@ pub(crate) fn rule(
         steps.push_back(crate::builder::Step::Dedent);
         steps.push_back(crate::builder::Step::NewLine);
         steps.push_back(crate::builder::Step::Pad);
+    } else if items_count > 0 {
+        // Add space before closing bracket in horizontal mode (only if not empty)
+        steps.push_back(crate::builder::Step::Whitespace);
     }
     steps.push_back(crate::builder::Step::Format(child));
 
