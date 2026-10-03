@@ -34,7 +34,7 @@ in {
     boot.kernel.features =
       mkOption
       {
-        default = {};
+        default = { };
 
         example =
           literalExpression
@@ -80,7 +80,7 @@ in {
 
 or
 
-[])
+[ ])
                       ++ kernelPatches;
 
                     features =
@@ -122,7 +122,7 @@ or
           types.listOf
           types.attrs;
 
-        default = [];
+        default = [ ];
 
         example =
           literalExpression

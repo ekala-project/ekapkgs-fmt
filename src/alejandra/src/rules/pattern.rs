@@ -64,6 +64,9 @@ pub(crate) fn rule(
     ));
     if vertical {
         steps.push_back(crate::builder::Step::Indent);
+    } else {
+        // Add space after opening brace in horizontal mode
+        steps.push_back(crate::builder::Step::Whitespace);
     }
 
     // arguments
@@ -136,6 +139,9 @@ pub(crate) fn rule(
             steps.push_back(crate::builder::Step::NewLine);
             steps.push_back(crate::builder::Step::Pad);
         }
+    } else if arguments_count > 0 {
+        // Add space before closing brace in horizontal mode (only if not empty)
+        steps.push_back(crate::builder::Step::Whitespace);
     }
     steps.push_back(crate::builder::Step::Token(
         rnix::SyntaxKind::TOKEN_R_BRACE,
